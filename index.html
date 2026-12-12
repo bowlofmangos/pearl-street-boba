@@ -4,45 +4,66 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pearl Street Boba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Delius&amp;family=Indie+Flower&amp;display=swap" />
   <style>
+    :root {
+      --vanilla-milk: #efebce;
+      --peach-milk-tea: #d8a48f;
+      --honey-jelly: #d6ce93;
+      --rose-milk: #bb8588;
+      --matcha-leaf: #a3a380;
+      --deep-matcha: #3b3b28;
+    }
+
     body {
       margin: 0;
       padding: 1.5rem;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: "Delius", Arial, Helvetica, sans-serif;
       font-size: 1rem;
-      line-height: 1.5;
-      color: #222;
-      background: #f7f7f7;
+      line-height: 1.6;
+      color: var(--deep-matcha);
+      background: var(--vanilla-milk);
+    }
+
+    h1, h2, h3 {
+      font-family: "Indie Flower", "Segoe Print", cursive;
+      line-height: 1.2;
     }
 
     h1 {
-      margin: 0 0 0.35rem;
-      font-size: 2rem;
+      margin: 0 0 0.75rem;
+      max-width: 22ch;
+      font-size: clamp(2.25rem, 1.5rem + 2.5vw, 4rem);
+      line-height: 1.08;
+      text-wrap: balance;
     }
 
     .hero {
       padding: 3rem 1.5rem;
       margin-bottom: 1.5rem;
+      border: 3px solid var(--matcha-leaf);
       border-radius: 1rem;
-      background: #e5efe7;
+      background: var(--matcha-leaf);
     }
-    .brand { font-weight: bold; color: #315c41; }
+    .brand { margin-bottom: 0.75rem; font-size: 0.95rem; font-weight: bold; }
     .hero-button {
       display: inline-block;
       margin-top: 0.75rem;
       padding: 0.7rem 1.2rem;
       border-radius: 0.4rem;
-      color: #fff;
-      background: #315c41;
+      color: var(--vanilla-milk);
+      background: var(--deep-matcha);
       font-weight: bold;
       text-decoration: none;
     }
-    .hero-button:hover { background: #234530; }
-    .hero-button:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+    .hero-button:hover { color: var(--deep-matcha); background: var(--peach-milk-tea); text-decoration: underline; }
+    .hero-button:focus-visible { outline: 3px solid var(--deep-matcha); outline-offset: 3px; }
 
     h2 {
       margin: 1.75rem 0 0.5rem;
-      font-size: 1.2rem;
+      font-size: 1.5rem;
     }
 
     p {
@@ -59,16 +80,18 @@
       margin-bottom: 0.25rem;
     }
     .hero { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
-    .hero-copy { flex: 1 1 18rem; }
-    .hero-image { width: 100%; max-width: 22rem; height: 22rem; object-fit: cover; border-radius: 0.75rem; }
+    .hero-copy { flex: 1 1 18rem; min-width: 0; }
+    .hero-copy > p:not(.brand) { max-width: 34ch; font-size: 1.125rem; }
+    #menu { margin-top: 2.25rem; font-size: 2rem; }
+    .hero-image { width: 100%; max-width: 22rem; height: 22rem; object-fit: cover; border-radius: 0.75rem; outline: 3px solid var(--rose-milk); outline-offset: -3px; }
     .drink-gallery { display: grid; grid-template-columns: 1fr; gap: 1rem; max-width: 60rem; margin: 1rem 0 1.5rem; }
-    .drink-gallery figure { margin: 0; background: #fff; border: 1px solid #dce4dd; border-radius: 0.75rem; overflow: hidden; }
+    .drink-gallery figure { margin: 0; background: #fff; border: 1px solid var(--matcha-leaf); border-radius: 0.75rem; overflow: hidden; }
     .drink-gallery img { display: block; width: 100%; height: 16rem; object-fit: cover; border-radius: 0; }
-    .drink-gallery figcaption { padding: 1rem; }
-    .drink-gallery h3 { margin: 0 0 0.4rem; font-size: 1.1rem; color: #315c41; }
-    .drink-gallery p { margin: 0; font-size: 0.95rem; }
+    .drink-gallery figcaption { padding: 1rem; background: var(--peach-milk-tea); }
+    .drink-gallery h3 { margin: 0 0 0.4rem; font-size: 1.25rem; color: var(--deep-matcha); }
+    .drink-gallery p { margin: 0; }
     .info-row { display: flex; flex-wrap: wrap; gap: 1.5rem; max-width: 60rem; margin: 1.5rem 0; }
-    .info-row > section { flex: 1 1 16rem; min-width: 0; padding: 1.25rem; background: #fff; border: 1px solid #dce4dd; border-radius: 0.75rem; }
+    .info-row > section { flex: 1 1 16rem; min-width: 0; padding: 1.25rem; background: #fff; border: 1px solid var(--matcha-leaf); border-radius: 0.75rem; }
     .info-row h2 { margin-top: 0; }
     @media (min-width: 34rem) {
       .drink-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -79,21 +102,46 @@
     .site-footer {
       margin-top: 3rem;
       padding: 1.5rem;
-      border-top: 3px solid #315c41;
+      border-top: 3px solid var(--rose-milk);
       border-radius: 0 0 0.75rem 0.75rem;
-      background: #e5efe7;
+      background: var(--vanilla-milk);
     }
     .footer-details { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; }
     .footer-details > div { flex: 1 1 16rem; min-width: 0; }
     .site-footer h2 { margin: 0 0 0.5rem; }
-    .site-footer a { color: #234530; overflow-wrap: anywhere; }
+    .site-footer a { color: var(--deep-matcha); overflow-wrap: anywhere; }
     .site-footer .copyright { margin: 1.25rem 0 0; font-size: 0.875rem; }
-    .site-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 0.5rem 0 1.25rem; margin-bottom: 1.5rem; border-bottom: 1px solid #dce4dd; }
-    .site-name { color: #315c41; font-size: 1.25rem; font-weight: bold; text-decoration: none; }
+    .site-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 0.5rem 0 1.25rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--matcha-leaf); }
+    .site-name { color: var(--deep-matcha); font-size: 1.25rem; font-weight: bold; text-decoration: none; }
     .site-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; list-style: none; margin: 0; padding: 0; }
     .site-nav li { margin: 0; }
-    .site-nav a { display: inline-block; padding: 0.4rem 0; color: #234530; text-underline-offset: 0.2rem; }
-    .site-header a:focus-visible { outline: 3px solid #315c41; outline-offset: 4px; }
+    .site-nav a { display: inline-block; padding: 0.4rem 0; color: var(--deep-matcha); text-underline-offset: 0.2rem; }
+    .site-header a:focus-visible { outline: 3px solid var(--deep-matcha); outline-offset: 4px; }
+    .menu-category { border-inline-start: 3px solid var(--matcha-leaf); padding-inline-start: 0.5rem; font-weight: bold; }
+    .deals-badge { display: inline-block; padding: 0.25rem 0.65rem; border-radius: 0.4rem; background: var(--honey-jelly); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero { animation: hero-fade-in 240ms ease-out; }
+    }
+
+    @keyframes hero-fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .hero-button { transition: transform 140ms ease-out, background-color 140ms ease-out, color 140ms ease-out; }
+      .hero-button:hover { transform: scale(1.02); }
+      .drink-gallery figure { transition: box-shadow 160ms ease-out; }
+      .drink-gallery figure:hover { box-shadow: 0 4px 10px rgb(59 59 40 / 15%); }
+    }
+    .drink-photo { display: block; position: relative; width: 100%; padding: 0; border: 0; cursor: pointer; font: inherit; }
+    .drink-photo span { position: absolute; inset: auto 0.75rem 0.75rem auto; padding: 0.25rem 0.6rem; border-radius: 0.35rem; background: var(--vanilla-milk); color: var(--deep-matcha); }
+    .drink-photo:hover span { text-decoration: underline; }
+    .drink-photo:focus-visible { outline: 3px solid var(--deep-matcha); outline-offset: -3px; }
+    .drink-details { box-sizing: border-box; width: min(24rem, calc(100% - 2rem)); padding: 1.25rem; border: 2px solid var(--matcha-leaf); border-radius: 0.75rem; background: var(--vanilla-milk); color: var(--deep-matcha); }
+    .drink-details p { margin-bottom: 0.65rem; }
+    .drink-details button { padding: 0.3rem 0.65rem; border: 0; border-radius: 0.35rem; background: var(--deep-matcha); color: var(--vanilla-milk); font: inherit; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -124,14 +172,86 @@
 
   <h2 id="menu">Menu</h2>
   <div class="drink-gallery" aria-label="Drink cards">
-    <figure><img src="pearl-street-boba-images/milk-tea.jpg" alt="Milk tea with dark boba pearls in a glass mug" loading="lazy" /><figcaption><h3>Milk tea with boba</h3><p>Creamy milk tea with classic boba pearls. $5.50.</p></figcaption></figure>
-    <figure><img src="pearl-street-boba-images/brown-sugar-cup.jpg" alt="Tall milk tea with brown sugar streaks and boba pearls" loading="lazy" /><figcaption><h3>Brown sugar milk tea</h3><p>Rich brown sugar meets smooth milk tea. $6.00.</p></figcaption></figure>
-    <figure><img src="pearl-street-boba-images/taro.jpg" alt="Purple taro tea with pearls in a takeaway cup" loading="lazy" /><figcaption><h3>Taro tea</h3><p>A creamy, colorful choice for your tea break. $6.00.</p></figcaption></figure>
-    <figure><img src="pearl-street-boba-images/strawberry.jpg" alt="Two pink fruit drinks garnished with strawberries and citrus" loading="lazy" /><figcaption><h3>Strawberry refreshment</h3><p>A fruity strawberry tea for a refreshing sip. $5.50.</p></figcaption></figure>
-    <figure><img src="pearl-street-boba-images/layered.jpg" alt="A layered green and white drink with pearls in a glass" loading="lazy" /><figcaption><h3>A colorful tea break</h3><p>Make your drink your own with your choice of toppings.</p></figcaption></figure>
-    <figure><img src="pearl-street-boba-images/brown-sugar.jpg" alt="A hand holding a takeaway milk tea with boba pearls" loading="lazy" /><figcaption><h3>Boba on the go</h3><p>Pick your sweetness and ice level, then take a tea break.</p></figcaption></figure>
+    <figure>
+      <button type="button" class="drink-photo" popovertarget="drink-milk-tea" aria-label="View details for Milk tea with boba">
+        <img src="pearl-street-boba-images/milk-tea.jpg" alt="Milk tea with dark boba pearls in a glass mug" loading="lazy" />
+        <span>View details</span>
+      </button>
+      <figcaption><h3>Milk tea with boba</h3><p>Creamy milk tea with classic boba pearls. $5.50.</p></figcaption>
+      <div id="drink-milk-tea" class="drink-details" popover role="dialog" aria-labelledby="drink-milk-tea-title">
+        <h3 id="drink-milk-tea-title">Milk tea with boba</h3>
+        <p>Creamy milk tea with classic boba pearls. $5.50.</p>
+        <p><span aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</span> No reviews yet</p>
+        <button type="button" popovertarget="drink-milk-tea" popovertargetaction="hide" autofocus>Close</button>
+      </div>
+    </figure>
+    <figure>
+      <button type="button" class="drink-photo" popovertarget="drink-brown-sugar-cup" aria-label="View details for Brown sugar milk tea">
+        <img src="pearl-street-boba-images/brown-sugar-cup.jpg" alt="Tall milk tea with brown sugar streaks and boba pearls" loading="lazy" />
+        <span>View details</span>
+      </button>
+      <figcaption><h3>Brown sugar milk tea</h3><p>Rich brown sugar meets smooth milk tea. $6.00.</p></figcaption>
+      <div id="drink-brown-sugar-cup" class="drink-details" popover role="dialog" aria-labelledby="drink-brown-sugar-cup-title">
+        <h3 id="drink-brown-sugar-cup-title">Brown sugar milk tea</h3>
+        <p>Rich brown sugar meets smooth milk tea. $6.00.</p>
+        <p><span aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</span> No reviews yet</p>
+        <button type="button" popovertarget="drink-brown-sugar-cup" popovertargetaction="hide" autofocus>Close</button>
+      </div>
+    </figure>
+    <figure>
+      <button type="button" class="drink-photo" popovertarget="drink-taro" aria-label="View details for Taro tea">
+        <img src="pearl-street-boba-images/taro.jpg" alt="Purple taro tea with pearls in a takeaway cup" loading="lazy" />
+        <span>View details</span>
+      </button>
+      <figcaption><h3>Taro tea</h3><p>A creamy, colorful choice for your tea break. $6.00.</p></figcaption>
+      <div id="drink-taro" class="drink-details" popover role="dialog" aria-labelledby="drink-taro-title">
+        <h3 id="drink-taro-title">Taro tea</h3>
+        <p>A creamy, colorful choice for your tea break. $6.00.</p>
+        <p><span aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</span> No reviews yet</p>
+        <button type="button" popovertarget="drink-taro" popovertargetaction="hide" autofocus>Close</button>
+      </div>
+    </figure>
+    <figure>
+      <button type="button" class="drink-photo" popovertarget="drink-strawberry" aria-label="View details for Strawberry refreshment">
+        <img src="pearl-street-boba-images/strawberry.jpg" alt="Two pink fruit drinks garnished with strawberries and citrus" loading="lazy" />
+        <span>View details</span>
+      </button>
+      <figcaption><h3>Strawberry refreshment</h3><p>A fruity strawberry tea for a refreshing sip. $5.50.</p></figcaption>
+      <div id="drink-strawberry" class="drink-details" popover role="dialog" aria-labelledby="drink-strawberry-title">
+        <h3 id="drink-strawberry-title">Strawberry refreshment</h3>
+        <p>A fruity strawberry tea for a refreshing sip. $5.50.</p>
+        <p><span aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</span> No reviews yet</p>
+        <button type="button" popovertarget="drink-strawberry" popovertargetaction="hide" autofocus>Close</button>
+      </div>
+    </figure>
+    <figure>
+      <button type="button" class="drink-photo" popovertarget="drink-layered" aria-label="View details for A colorful tea break">
+        <img src="pearl-street-boba-images/layered.jpg" alt="A layered green and white drink with pearls in a glass" loading="lazy" />
+        <span>View details</span>
+      </button>
+      <figcaption><h3>A colorful tea break</h3><p>Make your drink your own with your choice of toppings.</p></figcaption>
+      <div id="drink-layered" class="drink-details" popover role="dialog" aria-labelledby="drink-layered-title">
+        <h3 id="drink-layered-title">A colorful tea break</h3>
+        <p>Make your drink your own with your choice of toppings.</p>
+        <p><span aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</span> No reviews yet</p>
+        <button type="button" popovertarget="drink-layered" popovertargetaction="hide" autofocus>Close</button>
+      </div>
+    </figure>
+    <figure>
+      <button type="button" class="drink-photo" popovertarget="drink-brown-sugar" aria-label="View details for Boba on the go">
+        <img src="pearl-street-boba-images/brown-sugar.jpg" alt="A hand holding a takeaway milk tea with boba pearls" loading="lazy" />
+        <span>View details</span>
+      </button>
+      <figcaption><h3>Boba on the go</h3><p>Pick your sweetness and ice level, then take a tea break.</p></figcaption>
+      <div id="drink-brown-sugar" class="drink-details" popover role="dialog" aria-labelledby="drink-brown-sugar-title">
+        <h3 id="drink-brown-sugar-title">Boba on the go</h3>
+        <p>Pick your sweetness and ice level, then take a tea break.</p>
+        <p><span aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</span> No reviews yet</p>
+        <button type="button" popovertarget="drink-brown-sugar" popovertargetaction="hide" autofocus>Close</button>
+      </div>
+    </figure>
   </div>
-  <p>Drinks:</p>
+  <p class="menu-category">Drinks:</p>
   <ul>
     <li>Classic Milk Tea with Boba - $5.50</li>
     <li>Brown Sugar Milk Tea - $6.00</li>
@@ -145,7 +265,7 @@
     <li>Oolong Milk Tea - $5.75</li>
   </ul>
 
-  <p>Toppings:</p>
+  <p class="menu-category">Toppings:</p>
   <ul>
     <li>Classic boba pearls - +$0.75</li>
     <li>Brown sugar pearls - +$1.00</li>
@@ -192,7 +312,7 @@
       <p>Look for the green awning</p>
     </section>
   </div>
-  <h2>Deals</h2>
+  <h2 class="deals-badge">Deals</h2>
   <p>Student discount on classic milk tea on weekday afternoons</p>
 
   <h2 id="contact">Contact</h2>
